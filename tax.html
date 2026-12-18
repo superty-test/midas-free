@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30초 2026 N잡러 건보료 2,000만 초과 &amp; 3.3% 환급/추납 진단기 — 마이다스 AI</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f7;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-3: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --surface-3: #1e293b;
+      --border: #263244;
+      --border-strong: #37475e;
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num, input[type="number"], select, table, .kpi-value, .badge {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compliance-bar {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 18px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .compliance-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-free-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .brand-sub { font-size: 12px; color: var(--text-3); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px; }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card { margin-top: 16px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0; }
+    .card-desc { font-size: 12px; color: var(--text-3); margin: 2px 0 0; }
+
+    .section-divider {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text-3);
+      margin: 14px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label { font-size: 12px; font-weight: 600; color: var(--text-2); display: flex; justify-content: space-between; align-items: center; }
+
+    .input-wrap { position: relative; display: flex; align-items: center; }
+
+    input[type="number"], select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .input-wrap.has-unit input { padding-right: 34px; text-align: right; }
+    .input-unit { position: absolute; right: 10px; font-size: 11.5px; font-weight: 600; color: var(--text-3); pointer-events: none; }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--surface); }
+
+    .segment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .segment-btn {
+      appearance: none;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .segment-btn.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .segment-title { display: block; font-size: 12.5px; font-weight: 700; }
+    .segment-sub { display: block; font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-3); display: flex; justify-content: space-between; align-items: center; }
+    .kpi-value { font-size: 19px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-3); }
+
+    .text-green { color: var(--green); }
+    .text-amber { color: var(--amber); }
+    .text-red { color: var(--red); }
+    .text-accent { color: var(--accent); }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid transparent; }
+    .badge-green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge-red { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .badge-neutral { background: var(--surface-3); color: var(--text-2); border-color: var(--border); }
+
+    .gauge-track {
+      height: 14px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .gauge-fill { height: 100%; transition: width 0.25s ease, background-color 0.25s ease; }
+
+    .breakdown-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+    .breakdown-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+    .breakdown-row:last-child { border-bottom: none; font-weight: 800; padding-top: 8px; }
+
+    /* Pro Upgrade Card */
+    .pro-upgrade-card {
+      margin-top: 22px;
+      border-radius: 16px;
+      padding: 24px 26px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .pro-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .pro-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+    .pro-desc { margin: 0 0 14px; font-size: 13px; color: #cbd5e1; }
+    .pro-features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(210px, 1fr));
+      gap: 8px 16px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .pro-features li::before { content: "✓ "; color: #34d399; font-weight: 800; }
+
+    .pro-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
+    .footer-disclaimer {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-3);
+      text-align: center;
+    }
+
+    .print-only-header { display: none; }
+
+    @media (max-width: 1024px) {
+      .grid-main { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .pro-upgrade-card { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid, .segment-grid, .pro-features, .kpi-grid { grid-template-columns: 1fr; }
+      .container { padding: 14px; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .app-header, .no-print, .pro-upgrade-card { display: none !important; }
+      .print-only-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .grid-main { display: block !important; }
+      .card, .kpi-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 10px;
+        padding: 12px !important;
+      }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
+      .kpi-value { font-size: 14px !important; }
+      input, select { border: none !important; background: transparent !important; padding: 0 !important; font-weight: 700 !important; }
+      .footer-disclaimer { border: 1px solid #0f172a !important; background: #f8fafc !important; color: #0f172a !important; font-weight: 700; }
+    }
+  </style>
+</head>
+<body>
+  <div class="compliance-bar">
+    <span class="compliance-dot"></span>
+    <span>공개 법령 공식 기반 교육·참고용 자가 시뮬레이터 · 세무사법상 세무대리/개별 세무상담 아님 · AI 보조 제작(수식 검수 완료) · 오프라인 로컬 실행</span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">TS</div>
+        <div>
+          <div class="brand-title">
+            <span>30초 2026 N잡러 건보료 2,000만 초과 &amp; 3.3% 환급/추납 진단기</span>
+            <span class="brand-free-tag">FREE</span>
+          </div>
+          <div class="brand-sub">5월 종소세 환급/추납 여부와 보수외소득 2,000만 원 초과 건보료 폭탄을 30초 만에 확인하세요</div>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <button type="button" class="btn btn-sm" id="btn-print">인쇄하기</button>
+        <button type="button" class="btn btn-sm" id="btn-theme">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="print-only-header">
+      <div>
+        <h1 style="margin:0;font-size:17px;">2026 N잡러 건보료 · 3.3% 환급/추납 자가 진단 리포트</h1>
+        <div style="font-size:11px;color:#475569;">참고용 자가 시뮬레이터 출력물</div>
+      </div>
+      <div id="print-timestamp" style="font-size:11px;color:#475569;"></div>
+    </div>
+
+    <div class="grid-main">
+      <!-- Left Inputs -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">30초 빠른 입력</h2>
+            <p class="card-desc">직장인 여부와 부업 수입만 넣으면 즉시 계산됩니다</p>
+          </div>
+        </div>
+
+        <div class="segment-grid no-print">
+          <button type="button" class="segment-btn active" data-taxpayer="employee">
+            <span class="segment-title">직장인 N잡러</span>
+            <span class="segment-sub">근로+부업 합산과세</span>
+          </button>
+          <button type="button" class="segment-btn" data-taxpayer="freelancer">
+            <span class="segment-title">전업 프리랜서</span>
+            <span class="segment-sub">단독 과세(인적공제)</span>
+          </button>
+        </div>
+
+        <div id="employee-box">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="wageTaxableBase">직장 근로소득 과세표준 (연)</label>
+              <div class="input-wrap has-unit">
+                <input type="number" id="wageTaxableBase" value="36000000" min="0" step="1000000" />
+                <span class="input-unit">원</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider">부업 · 프리랜서 수입 및 건보료</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="sideRevenue">부업·프리랜서 연 수입</label>
+            <div class="input-wrap has-unit">
+              <input type="number" id="sideRevenue" value="35000000" min="0" step="500000" />
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="simpleExpRate">적용 경비율 (단순경비율 등)</label>
+            <div class="input-wrap has-unit">
+              <input type="number" id="simpleExpRate" value="35" min="0" max="99" step="1" />
+              <span class="input-unit">%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="withheldRatioPct">3.3% 원천징수 비율</label>
+            <div class="input-wrap has-unit">
+              <input type="number" id="withheldRatioPct" value="100" min="0" max="100" step="10" />
+              <span class="input-unit">%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="finIncome">연간 금융(이자·배당)소득</label>
+            <div class="input-wrap has-unit">
+              <input type="number" id="finIncome" value="0" min="0" step="500000" />
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Results -->
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <span>① 3.3% 정산 결과</span>
+              <span id="kpi-settle-badge" class="badge badge-amber">추납</span>
+            </div>
+            <div class="kpi-value" id="kpi-settle-val">-</div>
+            <div class="kpi-sub" id="kpi-settle-usd">-</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label"><span>② 추가 종소세+지방세</span></div>
+            <div class="kpi-value text-red" id="kpi-add-tax">-</div>
+            <div class="kpi-sub" id="kpi-prepaid-sub">기납부 3.3%: -</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label"><span>③ 2026 추가 건보료(연)</span></div>
+            <div class="kpi-value text-amber" id="kpi-hi-2026">-</div>
+            <div class="kpi-sub" id="kpi-hi-2026-mo">월 부담: -</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label"><span>④ 2027 추가 건보료(연)</span></div>
+            <div class="kpi-value text-red" id="kpi-hi-2027">-</div>
+            <div class="kpi-sub" id="kpi-hi-2027-mo">월 부담: -</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">직장가입자 건보료 2,000만 원 안전선 진단</h3>
+              <p class="card-desc">보수외소득(부업 순소득 + 1,000만 초과 금융소득)이 연 2,000만 원을 초과할 때만 추가 부과됩니다</p>
+            </div>
+            <span id="hi-status-badge" class="badge badge-green">안전선 이내</span>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;" class="num">
+            <span>보수외소득 합계: <strong id="hi-total-text">0원</strong></span>
+            <span>법정 안전선: <strong>20,000,000원</strong></span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="hi-gauge-fill" style="width:0%;"></div>
+          </div>
+          <div id="hi-gauge-desc" style="font-size:12px;margin-top:8px;font-weight:700;"></div>
+
+          <div class="breakdown-list">
+            <div class="breakdown-row">
+              <span>부업 순소득금액 (수입 - 경비)</span>
+              <span class="num" id="bd-side-net">-</span>
+            </div>
+            <div class="breakdown-row">
+              <span>합산 과세표준 / 적용 한계세율(지방세포함)</span>
+              <span class="num" id="bd-marginal">-</span>
+            </div>
+            <div class="breakdown-row">
+              <span>기납부 3.3% 세액 vs 추가 종소세+지방세</span>
+              <span class="num" id="bd-tax-cmp">-</span>
+            </div>
+            <div class="breakdown-row">
+              <span>세금 + 2026년 추가 건보료 합산 총부담</span>
+              <span class="num text-red" id="bd-total-burden">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pro Upgrade Card -->
+    <section class="pro-upgrade-card no-print" aria-label="TaxShield Pro KR 업그레이드 안내">
+      <div>
+        <span class="pro-eyebrow">MIDAS AI · TAXSHIELD PRO KR</span>
+        <h2 class="pro-title">TaxShield Pro KR 완제품으로 세금·건보료 폭탄을 선제 방어하세요</h2>
+        <p class="pro-desc">
+          단순 진단을 넘어 노란우산공제·연금저축·IRP 절세 시뮬레이션, 단순경비율 vs 장부기장 비교, 간이/일반 부가세 계산, 연간 월별 원장 CSV 백업까지 모두 담았습니다.
+        </p>
+        <ul class="pro-features">
+          <li>8개 과세표준 구간 정밀 비교 &amp; 기준/장부경비 전환 계산기</li>
+          <li>2026 vs 2027 건보료 구간별 시뮬레이션 (1만 원 증분 분석)</li>
+          <li>노란우산공제 한도 · 연금저축 · IRP 소득별 절세액 시뮬레이터</li>
+          <li>월별 수입·3.3%·경비 원장 &amp; 2,000만 경보 + UTF-8 CSV 백업</li>
+        </ul>
+      </div>
+      <div>
+        <!-- [KMONG_TAX_PRO_URL] -->
+        <a href="#kmong-tax-pro-url" class="pro-cta-btn">
+          TaxShield Pro KR 자세히 보기 →
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      공개 법령 공식 기반 교육·참고용 자가 시뮬레이터 · 세무사법상 세무대리/개별 세무상담 아님 · AI 보조 제작(수식 검수 완료) · 오프라인 로컬 실행
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_THEME_KEY = 'midas_free_taxcheck_kr_theme_v1';
+      const TAX_BRACKETS = [
+        { max: 14000000, rate: 0.06, deduction: 0 },
+        { max: 50000000, rate: 0.15, deduction: 1260000 },
+        { max: 88000000, rate: 0.24, deduction: 5760000 },
+        { max: 150000000, rate: 0.35, deduction: 15440000 },
+        { max: 300000000, rate: 0.38, deduction: 19940000 },
+        { max: 500000000, rate: 0.40, deduction: 25940000 },
+        { max: 1000000000, rate: 0.42, deduction: 35940000 },
+        { max: Infinity, rate: 0.45, deduction: 65940000 }
+      ];
+
+      let taxpayerType = 'employee';
+      const $ = (id) => document.getElementById(id);
+
+      function calcIncomeTax(taxableBase) {
+        const base = Math.max(0, Number(taxableBase) || 0);
+        for (let i = 0; i < TAX_BRACKETS.length; i++) {
+          const b = TAX_BRACKETS[i];
+          if (base <= b.max) return Math.max(0, base * b.rate - b.deduction);
+        }
+        return 0;
+      }
+
+      function getMarginalRate(taxableBase) {
+        const base = Math.max(0, Number(taxableBase) || 0);
+        for (let i = 0; i < TAX_BRACKETS.length; i++) {
+          if (base <= TAX_BRACKETS[i].max) return TAX_BRACKETS[i].rate;
+        }
+        return 0.45;
+      }
+
+      function calcHealthSurcharge(extraBizIncome, extraFinIncome, year) {
+        const biz = Math.max(0, Number(extraBizIncome) || 0);
+        const fin = Math.max(0, Number(extraFinIncome) || 0);
+        const totalExtra = biz + (fin > 10000000 ? fin : 0);
+        const excess = Math.max(0, totalExtra - 20000000);
+        const rate = year === 2027 ? 0.081894 : 0.081348;
+        const annualTotal = Math.round(excess * rate);
+        return { totalExtra, excess, annualTotal, monthlyTotal: Math.round(annualTotal / 12) };
+      }
+
+      function fmtWon(v) { return Math.round(v).toLocaleString('ko-KR') + '원'; }
+      function fmtUsd(v) { return '약 $' + Math.round(Math.abs(v) / 1400).toLocaleString('en-US') + ' USD'; }
+
+      function render() {
+        const wageBase = taxpayerType === 'employee' ? Math.max(0, Number($('wageTaxableBase').value) || 0) : 0;
+        const sideRev = Math.max(0, Number($('sideRevenue').value) || 0);
+        const expRate = Math.min(99, Math.max(0, Number($('simpleExpRate').value) || 0));
+        const withheldPct = Math.min(100, Math.max(0, Number($('withheldRatioPct').value) || 0));
+        const finIncome = Math.max(0, Number($('finIncome').value) || 0);
+
+        const sideNet = Math.max(0, Math.round(sideRev * (1 - expRate / 100)));
+        const extraDed = taxpayerType === 'freelancer' ? 1500000 : 0;
+        const baseTax = Math.round(calcIncomeTax(wageBase) * 1.1);
+        const combinedBase = Math.max(0, wageBase + sideNet - extraDed);
+        const combinedTax = Math.round(calcIncomeTax(combinedBase) * 1.1);
+        const addTax = combinedTax - baseTax;
+        const prepaid33 = Math.round(sideRev * (withheldPct / 100) * 0.033);
+        const settlement = addTax - prepaid33;
+
+        const absSettle = Math.abs(settlement);
+        const settleEl = $('kpi-settle-val');
+        const sb = $('kpi-settle-badge');
+        if (settlement < 0) {
+          settleEl.textContent = fmtWon(absSettle) + ' 환급';
+          settleEl.className = 'kpi-value text-green';
+          sb.className = 'badge badge-green';
+          sb.textContent = '예상 환급';
+        } else {
+          settleEl.textContent = fmtWon(absSettle) + ' 추납';
+          settleEl.className = 'kpi-value text-red';
+          sb.className = 'badge badge-red';
+          sb.textContent = '추가 납부';
+        }
+        $('kpi-settle-usd').textContent = fmtUsd(absSettle);
+        $('kpi-add-tax').textContent = fmtWon(addTax);
+        $('kpi-prepaid-sub').textContent = `기납부 3.3%: ${fmtWon(prepaid33)}`;
+
+        const hi26 = taxpayerType === 'employee' ? calcHealthSurcharge(sideNet, finIncome, 2026) : { totalExtra: sideNet, excess: 0, annualTotal: 0, monthlyTotal: 0 };
+        const hi27 = taxpayerType === 'employee' ? calcHealthSurcharge(sideNet, finIncome, 2027) : { totalExtra: sideNet, excess: 0, annualTotal: 0, monthlyTotal: 0 };
+
+        $('kpi-hi-2026').textContent = fmtWon(hi26.annualTotal);
+        $('kpi-hi-2026-mo').textContent = taxpayerType === 'employee' ? `월 부담: ${fmtWon(hi26.monthlyTotal)}` : '전업 프리랜서 지역가입 기준 별도';
+        $('kpi-hi-2027').textContent = fmtWon(hi27.annualTotal);
+        $('kpi-hi-2027-mo').textContent = taxpayerType === 'employee' ? `월 부담: ${fmtWon(hi27.monthlyTotal)}` : '전업 프리랜서 지역가입 기준 별도';
+
+        $('hi-total-text').textContent = fmtWon(hi26.totalExtra);
+        const pct = Math.min(100, (hi26.totalExtra / 20000000) * 100);
+        const gf = $('hi-gauge-fill');
+        gf.style.width = pct.toFixed(1) + '%';
+        const hb = $('hi-status-badge');
+
+        if (taxpayerType === 'freelancer') {
+          gf.style.background = 'var(--accent)';
+          hb.className = 'badge badge-neutral';
+          hb.textContent = '지역가입자';
+          $('hi-gauge-desc').textContent = '직장가입자 보수외소득 2,000만 원 기준은 직장인 N잡러에게 적용됩니다.';
+          $('hi-gauge-desc').className = 'text-accent';
+        } else if (hi26.excess > 0) {
+          gf.style.background = 'var(--red)';
+          hb.className = 'badge badge-red';
+          hb.textContent = '2,000만 초과';
+          $('hi-gauge-desc').textContent = `안전선을 ${fmtWon(hi26.excess)} 초과하여 보수외소득 건보료가 추가 부과됩니다.`;
+          $('hi-gauge-desc').className = 'text-red';
+        } else {
+          gf.style.background = 'var(--green)';
+          hb.className = 'badge badge-green';
+          hb.textContent = '안전선 이내';
+          $('hi-gauge-desc').textContent = `2,000만 원 안전선까지 ${fmtWon(20000000 - hi26.totalExtra)} 여유가 있습니다.`;
+          $('hi-gauge-desc').className = 'text-green';
+        }
+
+        const margPct = (getMarginalRate(combinedBase) * 1.1 * 100).toFixed(1);
+        $('bd-side-net').textContent = fmtWon(sideNet);
+        $('bd-marginal').textContent = `${fmtWon(combinedBase)} / ${margPct}%`;
+        $('bd-tax-cmp').textContent = `${fmtWon(prepaid33)} vs ${fmtWon(addTax)}`;
+        $('bd-total-burden').textContent = `${fmtWon(addTax + hi26.annualTotal)} (${fmtUsd(addTax + hi26.annualTotal)})`;
+      }
+
+      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      $('btn-theme').textContent = savedTheme === 'dark' ? '라이트 모드' : '다크 모드';
+
+      $('btn-theme').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(STORAGE_THEME_KEY, next);
+        $('btn-theme').textContent = next === 'dark' ? '라이트 모드' : '다크 모드';
+      });
+
+      $('btn-print').addEventListener('click', () => {
+        $('print-timestamp').textContent = '출력일시: ' + new Date().toLocaleString('ko-KR');
+        window.print();
+      });
+
+      document.querySelectorAll('[data-taxpayer]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          taxpayerType = btn.dataset.taxpayer;
+          document.querySelectorAll('[data-taxpayer]').forEach((b) => b.classList.toggle('active', b === btn));
+          $('employee-box').style.display = taxpayerType === 'employee' ? 'block' : 'none';
+          render();
+        });
+      });
+
+      ['wageTaxableBase', 'sideRevenue', 'simpleExpRate', 'withheldRatioPct', 'finIncome'].forEach((id) => {
+        $(id).addEventListener('input', render);
+        $(id).addEventListener('change', render);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
